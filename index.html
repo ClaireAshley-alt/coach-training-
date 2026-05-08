@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ofsted 2025 — Inclusivity Framework Staff Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #2d3f6e;
+    --navy-light: #4a5f96;
+    --teal: #0f8c6e;
+    --teal-light: #e1f5ee;
+    --teal-mid: #1db885;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --amber-mid: #f59e0b;
+    --coral: #dc4e38;
+    --coral-light: #fff1ee;
+    --green: #166534;
+    --green-light: #dcfce7;
+    --green-mid: #16a34a;
+    --purple: #5b21b6;
+    --purple-light: #ede9fe;
+    --slate: #475569;
+    --slate-light: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f1f5f9;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(13,140,110,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(90,95,180,0.12);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em { color: #5dd9b0; font-style: italic; }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    position: relative; z-index: 1;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .hero-stat {
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.5rem;
+    min-width: 140px;
+  }
+  .hero-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: #5dd9b0;
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    background: white;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    padding: 1rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--teal);
+  }
+  .tab-btn .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    display: none;
+  }
+  .tab-btn.active .dot { display: block; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    margin-bottom: 2rem;
+  }
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* KEY CHANGE CARDS */
+  .change-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--teal);
+  }
+  .change-card .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+  .change-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .change-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* GRADE SCALE */
+  .grade-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 1.5rem 0;
+  }
+  .grade-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: transform 0.15s;
+    border: 1px solid transparent;
+  }
+  .grade-row:hover { transform: translateX(4px); border-color: var(--border); }
+  .grade-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    min-width: 150px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .grade-desc { font-size: 0.875rem; color: var(--text-muted); }
+
+  /* ACCORDION */
+  .accordion-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .accordion-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .accordion-header:hover { background: var(--slate-light); }
+  .accordion-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .accordion-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .accordion-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .accordion-chevron {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .accordion-body-inner {
+    padding: 0 1.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-body-inner p {
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  /* STRONG/WEAK EXAMPLES */
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  @media(max-width: 600px) { .example-grid { grid-template-columns: 1fr; } }
+  .example-box {
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    border: 1px solid transparent;
+  }
+  .example-box.strong {
+    background: var(--green-light);
+    border-color: #bbf7d0;
+  }
+  .example-box.weak {
+    background: #fff1f2;
+    border-color: #fecdd3;
+  }
+  .example-box .ex-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .example-box.strong .ex-label { color: var(--green); }
+  .example-box.weak .ex-label { color: #b91c1c; }
+  .example-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .example-box ul li {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    padding: 4px 0;
+    padding-left: 1.25rem;
+    position: relative;
+    color: var(--text);
+  }
+  .example-box ul li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+  .example-box.strong ul li::before { content: '✓'; color: var(--green); }
+  .example-box.weak ul li::before { content: '✗'; color: #b91c1c; }
+
+  /* QUIZ */
+  .quiz-question {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .quiz-q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-q-num {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-option {
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: white;
+    text-align: left;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-option:hover { border-color: var(--navy-light); background: var(--slate-light); }
+  .quiz-option.correct { background: var(--green-light); border-color: var(--green-mid); color: var(--green); font-weight: 500; }
+  .quiz-option.incorrect { background: #fff1f2; border-color: #fca5a5; color: #b91c1c; }
+  .quiz-option.disabled { cursor: default; pointer-events: none; }
+  .quiz-feedback {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: var(--green-light); color: var(--green); border-left: 3px solid var(--green-mid); }
+  .quiz-feedback.incorrect { background: #fff1f2; color: #b91c1c; border-left: 3px solid #f87171; }
+
+  .quiz-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .progress-bar-outer {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: var(--teal);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+
+  /* SCENARIOS */
+  .scenario-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .scenario-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .scenario-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .scenario-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+  .scenario-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .scenario-body {
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.7;
+    background: #f8fafc;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--border);
+    font-style: italic;
+  }
+  .scenario-verdict {
+    display: none;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    margin-top: 0.75rem;
+  }
+  .scenario-verdict.show { display: block; }
+  .scenario-verdict.strong { background: var(--green-light); border-left: 3px solid var(--green-mid); }
+  .scenario-verdict.developing { background: var(--amber-light); border-left: 3px solid var(--amber-mid); }
+  .scenario-verdict.weak { background: #fff1f2; border-left: 3px solid #f87171; }
+  .scenario-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid;
+    transition: all 0.15s;
+  }
+  .btn-strong { background: var(--green-light); border-color: #86efac; color: var(--green); }
+  .btn-strong:hover { background: #bbf7d0; }
+  .btn-developing { background: var(--amber-light); border-color: #fcd34d; color: #92400e; }
+  .btn-developing:hover { background: #fde68a; }
+  .btn-weak { background: #fff1f2; border-color: #fca5a5; color: #b91c1c; }
+  .btn-weak:hover { background: #fee2e2; }
+  .btn-reset { background: white; border-color: var(--border); color: var(--text-muted); }
+  .btn-reset:hover { background: var(--slate-light); }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    margin-top: 2px;
+    background: white;
+  }
+  .check-box.checked {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+  }
+  .check-box.checked::after { content: '✓'; font-size: 0.8rem; font-weight: 700; }
+  .check-text { flex: 1; color: var(--text); }
+  .check-text.checked-text { color: var(--text-muted); text-decoration: line-through; }
+  .checklist-category {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 1.25rem 0 0.25rem;
+  }
+  .checklist-progress-text {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+    text-align: right;
+  }
+
+  /* INFO CALLOUT */
+  .callout {
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout.info { background: #eff6ff; color: #1e40af; border-left: 3px solid #3b82f6; }
+  .callout.tip { background: var(--teal-light); color: var(--teal); border-left: 3px solid var(--teal-mid); }
+  .callout.warn { background: var(--amber-light); color: #92400e; border-left: 3px solid var(--amber-mid); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    background: white;
+  }
+
+  /* SCORE */
+  .score-banner {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+    display: none;
+  }
+  .score-banner.show { display: block; }
+  .score-banner .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: #5dd9b0;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .score-banner p { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+
+  @media(max-width: 640px) {
+    .tab-btn { padding: 0.75rem 1rem; font-size: 0.8rem; }
+    .hero { padding: 2.5rem 1rem 2rem; }
+    .hero-stats { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-badge">New Framework — November 2025</span>
+  <h1>Ofsted Inclusivity<br><em>Staff Learning Guide</em></h1>
+  <p>Everything your team needs to understand the new inclusivity requirements and what strong practice looks like day-to-day.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">2025</span>
+      <span class="label">Framework live since</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">5</span>
+      <span class="label">Grade points scale</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">6</span>
+      <span class="label">Evaluation areas</span>
+    </div>
+  </div>
+</div>
+
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="switchTab('overview')" role="tab">
+    <span class="dot"></span> Overview
+  </button>
+  <button class="tab-btn" onclick="switchTab('requirements')" role="tab">
+    <span class="dot"></span> Key Requirements
+  </button>
+  <button class="tab-btn" onclick="switchTab('examples')" role="tab">
+    <span class="dot"></span> Strong Practice
+  </button>
+  <button class="tab-btn" onclick="switchTab('scenarios')" role="tab">
+    <span class="dot"></span> Scenarios
+  </button>
+  <button class="tab-btn" onclick="switchTab('quiz')" role="tab">
+    <span class="dot"></span> Knowledge Check
+  </button>
+  <button class="tab-btn" onclick="switchTab('checklist')" role="tab">
+    <span class="dot"></span> Action Checklist
+  </button>
+</nav>
+
+<main>
+
+<!-- ======= OVERVIEW ======= -->
+<section id="overview" class="section active">
+  <div class="section-header">
+    <h2>What has changed?</h2>
+    <p>The new Ofsted framework, live from November 2025, puts inclusion at the very heart of inspection — not as an afterthought.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <div><strong>Key shift:</strong> Inclusion is now a <em>standalone evaluation area</em> with its own grade on the report card. It was previously folded into 'personal development and wellbeing'. Inspectors will grade it separately on a 5-point scale.</div>
+  </div>
+
+  <div class="card-grid">
+    <div class="change-card">
+      <div class="icon">📋</div>
+      <h3>Report cards replace overall grades</h3>
+      <p>Schools no longer receive a single word judgement (e.g. "Outstanding"). Instead, a report card gives separate grades across six evaluation areas — inclusion is one of them.</p>
+    </div>
+    <div class="change-card">
+      <div class="icon">🎯</div>
+      <h3>Inclusion is a standalone area</h3>
+      <p>For the first time, inclusion has its own dedicated grade. Inspectors will judge it independently from behaviour, curriculum quality, and other areas.</p>
+    </div>
+    <div class="change-card">
+      <div class="icon">📊</div>
+      <h3>Evidence-based judgements</h3>
+      <p>Inspectors will expect both quantitative data (attendance, exclusions, attainment by group) and qualitative insight (pupil voice, lived experience, staff interviews).</p>
+    </div>
+    <div class="change-card">
+      <div class="icon">🌐</div>
+      <h3>Whole-school thread</h3>
+      <p>Inclusion isn't just assessed in its own box — it runs through curriculum, behaviour, attendance, and leadership. It must be embedded everywhere, not siloed in SEND provision.</p>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top: 2rem;">
+    <h2>The 5-point grading scale</h2>
+    <p>Click any grade to see what it means for inclusion.</p>
+  </div>
+
+  <div class="grade-scale">
+    <div class="grade-row" onclick="toggleGradeInfo(this, 'Inspectors will see evidence that inclusion is genuinely transformative. Every pupil, including those with SEND, disadvantage, or EAL, achieves and belongs. Staff proactively identify barriers before they escalate. Pupil voice strongly informs practice.')">
+      <span class="grade-pill" style="background:#dcfce7;color:#166534;">⭐ Exemplary</span>
+      <span class="grade-desc">The very best inclusive practice. A model for others.</span>
+    </div>
+    <div class="grade-row" onclick="toggleGradeInfo(this, 'Strong, consistent inclusion practice across the school. Most pupils with additional needs are well supported and make good progress. There may be isolated gaps but the overall culture is inclusive and staff are confident.')">
+      <span class="grade-pill" style="background:#e0f2fe;color:#075985;">✅ Strong</span>
+      <span class="grade-desc">Consistently good, minor gaps only.</span>
+    </div>
+    <div class="grade-row" onclick="toggleGradeInfo(this, 'Inclusion is broadly in place but not consistently embedded. Some pupil groups are well supported; others face unaddressed barriers. Some staff need more confidence or training. There is a clear direction of travel.')">
+      <span class="grade-pill" style="background:#fef3c7;color:#92400e;">📈 Expected Standard</span>
+      <span class="grade-desc">Meets the baseline. Room for improvement.</span>
+    </div>
+    <div class="grade-row" onclick="toggleGradeInfo(this, 'Inclusion is patchy or reactive. Certain groups (e.g. SEND, disadvantaged pupils) are not consistently identified or supported. Staff knowledge is variable. Policies exist on paper but do not consistently translate to classroom practice.')">
+      <span class="grade-pill" style="background:#ffedd5;color:#9a3412;">⚠️ Needs Attention</span>
+      <span class="grade-desc">Significant weaknesses identified.</span>
+    </div>
+    <div class="grade-row" onclick="toggleGradeInfo(this, 'Serious failings in inclusive practice. Vulnerable pupils are not being identified or supported. There is little or no culture of inclusion. Leadership has not prioritised this area. Rapid and substantial improvement is required.')">
+      <span class="grade-pill" style="background:#fee2e2;color:#991b1b;">🔴 Causing Concern</span>
+      <span class="grade-desc">Requires urgent action by the school.</span>
+    </div>
+  </div>
+  <div id="grade-info" style="display:none; background: var(--navy); color:white; border-radius: var(--radius); padding: 1rem 1.25rem; font-size: 0.9rem; line-height: 1.7; margin-top: 0.5rem;"></div>
+
+  <div class="callout tip" style="margin-top: 2rem;">
+    <span class="callout-icon">💡</span>
+    <div><strong>Remember:</strong> The goal is <em>Exemplary</em> or at least <em>Strong</em>. Inspectors want to see inclusion woven through every aspect of school life — not just a well-written SEND policy.</div>
+  </div>
+</section>
+
+<!-- ======= REQUIREMENTS ======= -->
+<section id="requirements" class="section">
+  <div class="section-header">
+    <h2>What will inspectors look for?</h2>
+    <p>Expand each area to understand the specific requirements under the new framework.</p>
+  </div>
+
+  <div class="accordion-item" id="acc1">
+    <button class="accordion-header" onclick="toggleAccordion('acc1')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#e0f2fe;color:#075985;">SEND</span>
+        <span class="accordion-title">Identification and support for SEND pupils</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>SEND is now a core focus in every phase of inspection. Inspectors will look closely at whether the school can accurately and early identify pupils with special educational needs, and whether those pupils access a full, rich curriculum with appropriate adjustments made.</p>
+        <p>They will also examine whether pupils with SEND make meaningful progress — not just whether they are physically present in lessons. The concept of <strong>"reasonable adjustments"</strong> is central: schools must demonstrate these are in place, not just documented.</p>
+        <div class="example-grid" style="margin-top:1rem;">
+          <div class="example-box strong">
+            <div class="ex-label">✓ Inspectors want to see</div>
+            <ul>
+              <li>Early identification systems that are proactive, not reactive</li>
+              <li>Staff who can explain specific adaptations for named pupils</li>
+              <li>EHCP plans that are live documents, reviewed regularly</li>
+              <li>SEND pupils included in trips, enrichment, and wider life</li>
+            </ul>
+          </div>
+          <div class="example-box weak">
+            <div class="ex-label">✗ Red flags for inspectors</div>
+            <ul>
+              <li>SEND identified only when a pupil is failing or causing concern</li>
+              <li>Support that is a TA "sitting next to" with no clear plan</li>
+              <li>Limited pupil voice from SEND learners about their experience</li>
+              <li>SEND pupils disproportionately absent from enrichment</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="acc2">
+    <button class="accordion-header" onclick="toggleAccordion('acc2')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#fef3c7;color:#92400e;">Disadvantage</span>
+        <span class="accordion-title">Support for disadvantaged and pupil premium pupils</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>Inspectors will look for evidence that the school understands the specific barriers facing disadvantaged pupils — not just in academic achievement, but in wellbeing, attendance, and belonging. Pupil premium spending must be evidenced with demonstrable impact.</p>
+        <p>Schools should be ready to explain how they use data to identify disadvantaged pupils who are falling behind, and what targeted interventions are in place. Any over-representation of disadvantaged pupils in exclusion, poor attendance, or low attainment data will attract scrutiny.</p>
+        <div class="example-grid" style="margin-top:1rem;">
+          <div class="example-box strong">
+            <div class="ex-label">✓ Strong practice looks like</div>
+            <ul>
+              <li>Pupil premium strategy linked to clear, measurable outcomes</li>
+              <li>Regular review of the strategy's actual impact</li>
+              <li>Staff who know which pupils are disadvantaged and why</li>
+              <li>Addressing non-academic barriers (kit, food, mental health)</li>
+            </ul>
+          </div>
+          <div class="example-box weak">
+            <div class="ex-label">✗ Weak practice looks like</div>
+            <ul>
+              <li>Pupil premium spent on generic whole-school resources</li>
+              <li>No review of whether interventions are working</li>
+              <li>Persistent attainment or attendance gap with no plan</li>
+              <li>Staff unaware of who their disadvantaged pupils are</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="acc3">
+    <button class="accordion-header" onclick="toggleAccordion('acc3')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#ede9fe;color:#5b21b6;">Attendance</span>
+        <span class="accordion-title">Inclusive approaches to attendance</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>Attendance and behaviour are now a combined evaluation area in the new framework. Inspectors will look at whether attendance is managed with inclusion in mind — understanding the reasons behind absence rather than defaulting to sanctions.</p>
+        <p>Schools must show that barriers to attendance (anxiety, health conditions, family circumstances, bullying) are identified early and addressed. Any group of pupils with disproportionately low attendance will be flagged.</p>
+        <div class="callout warn" style="margin-top:1rem;">
+          <span class="callout-icon">⚠</span>
+          <div>Inspectors will specifically look at whether SEND, disadvantaged, and looked-after children are over-represented in attendance concerns — and what the school is doing about it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="acc4">
+    <button class="accordion-header" onclick="toggleAccordion('acc4')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#dcfce7;color:#166534;">Curriculum</span>
+        <span class="accordion-title">Curriculum accessibility and adaptations</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>The curriculum itself must be accessible to all. Inspectors will look at how well your curriculum enables every pupil — including those with SEND — to access learning and make genuine progress. This includes the use of adapted resources, scaffolding, and high expectations for all.</p>
+        <p>Crucially, inclusion isn't about removing challenge — it's about ensuring every pupil can access an ambitious curriculum with appropriate support. Inspectors will be concerned if SEND pupils are routinely given a reduced or impoverished version of the curriculum.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="acc5">
+    <button class="accordion-header" onclick="toggleAccordion('acc5')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#fce7f3;color:#9d174d;">Culture</span>
+        <span class="accordion-title">Culture of belonging and high expectations</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>Inspectors are now explicitly looking for whether pupils feel they <em>Achieve, Belong, and Thrive</em>. This means looking beyond data to the lived experience of pupils — particularly those from marginalised or vulnerable groups.</p>
+        <p>High expectations for all pupils — including those with SEND, those who are disadvantaged, or those known to children's social care — must be evident in classrooms and corridors, not just in policy documents.</p>
+        <div class="example-grid" style="margin-top:1rem;">
+          <div class="example-box strong">
+            <div class="ex-label">✓ Culture indicators</div>
+            <ul>
+              <li>Pupils across all groups feel safe and valued (evidenced by pupil voice)</li>
+              <li>Staff consistently set high expectations regardless of group</li>
+              <li>Diverse representation in curriculum, displays, leadership</li>
+              <li>No tolerance of discriminatory language or behaviour</li>
+            </ul>
+          </div>
+          <div class="example-box weak">
+            <div class="ex-label">✗ Warning signs</div>
+            <ul>
+              <li>Pupil voice suggests certain groups feel unseen or marginalised</li>
+              <li>Low expectations evident in language or task-setting</li>
+              <li>Discrimination incidents poorly handled or under-recorded</li>
+              <li>SEND pupils say they feel "different" or left out</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item" id="acc6">
+    <button class="accordion-header" onclick="toggleAccordion('acc6')">
+      <div class="accordion-header-left">
+        <span class="accordion-tag" style="background:#ffedd5;color:#9a3412;">Leadership</span>
+        <span class="accordion-title">Leadership and accountability for inclusion</span>
+      </div>
+      <span class="accordion-chevron">▾</span>
+    </button>
+    <div class="accordion-body">
+      <div class="accordion-body-inner">
+        <p>Under the new framework, leaders at all levels are accountable for inclusion outcomes. Inspectors will look at whether the school's vision for inclusion is clearly articulated, understood by staff, and evidenced in daily practice.</p>
+        <p>The SENCo/SENCO role receives heightened scrutiny. Inspectors may speak directly to the SENCo about identification processes, staff CPD on SEND, and how inclusion is embedded in whole-school priorities. SENCos should be empowered, not isolated.</p>
+        <div class="callout tip" style="margin-top:1rem;">
+          <span class="callout-icon">💡</span>
+          <div>Leaders should be able to cite specific, recent examples of how they have used data, staff feedback, and pupil voice to improve inclusion — not just describe their policies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= EXAMPLES ======= -->
+<section id="examples" class="section">
+  <div class="section-header">
+    <h2>What does strong look like in practice?</h2>
+    <p>Real examples to help staff understand the difference between strong and developing practice across key areas.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <div>Inspectors will speak to pupils, observe lessons, and review evidence. These examples are typical of what they see in <strong>Exemplary</strong> and <strong>Strong</strong> rated schools.</div>
+  </div>
+
+  <h3 style="font-size:1.1rem; font-weight:600; color:var(--navy); margin: 2rem 0 1rem;">In the classroom</h3>
+  <div class="example-grid">
+    <div class="example-box strong">
+      <div class="ex-label">✓ Strong — classroom practice</div>
+      <ul>
+        <li>Teacher uses a range of scaffolded resources so all pupils can access the same task</li>
+        <li>Pupil with ADHD has discreet movement breaks built into lesson structure</li>
+        <li>Vocabulary support cards available for EAL learners without being asked</li>
+        <li>Teacher uses targeted questioning that ensures SEND pupils participate</li>
+        <li>Learning objectives clearly displayed and verbally reinforced</li>
+      </ul>
+    </div>
+    <div class="example-box weak">
+      <div class="ex-label">✗ Developing — classroom practice</div>
+      <ul>
+        <li>TA sits with SEND pupil but has no clear focus or plan for the session</li>
+        <li>SEND pupils given a simplified, separate task rather than adapted version</li>
+        <li>Pupil with anxiety is cold-called and visibly distressed</li>
+        <li>EAL pupils given no additional support in text-heavy tasks</li>
+        <li>Teacher unaware of what adaptations are on a pupil's EHCP</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.1rem; font-weight:600; color:var(--navy); margin: 2rem 0 1rem;">Whole-school systems</h3>
+  <div class="example-grid">
+    <div class="example-box strong">
+      <div class="ex-label">✓ Strong — systems and structures</div>
+      <ul>
+        <li>Transition meetings for SEND pupils at key stages are thorough and include pupil voice</li>
+        <li>Regular "inclusion reviews" look at data for specific vulnerable groups</li>
+        <li>CPD programme ensures all staff (not just SENCo) understand SEND strategies</li>
+        <li>Parents/carers of SEND pupils feel informed and involved in their child's support</li>
+        <li>Attendance team proactively contacts families of SEND pupils at first sign of concern</li>
+      </ul>
+    </div>
+    <div class="example-box weak">
+      <div class="ex-label">✗ Developing — systems and structures</div>
+      <ul>
+        <li>SEND information only held by SENCo — not shared effectively with teachers</li>
+        <li>No regular review of whether interventions are having impact</li>
+        <li>Parents feel they have to chase school for updates on their child</li>
+        <li>No timetabled CPD on SEND for mainstream staff</li>
+        <li>Data on pupil groups not disaggregated or regularly reviewed</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.1rem; font-weight:600; color:var(--navy); margin: 2rem 0 1rem;">Pupil experience and voice</h3>
+  <div class="example-grid">
+    <div class="example-box strong">
+      <div class="ex-label">✓ Strong — pupil experience</div>
+      <ul>
+        <li>Pupils with SEND can articulate what support they receive and feel it helps them</li>
+        <li>Disadvantaged pupils feel they have equal access to clubs, trips, and enrichment</li>
+        <li>Pupil voice is actively gathered from all groups — including those hardest to reach</li>
+        <li>Looked-after children have a trusted adult they can approach in school</li>
+        <li>Pupils report feeling safe and valued regardless of their background</li>
+      </ul>
+    </div>
+    <div class="example-box weak">
+      <div class="ex-label">✗ Developing — pupil experience</div>
+      <ul>
+        <li>SEND pupils say they feel "singled out" or embarrassed by their support</li>
+        <li>Disadvantaged pupils cannot afford trips or club kit — school has no solution</li>
+        <li>Pupil voice surveys only reach the most vocal or able pupils</li>
+        <li>Looked-after children feel anonymous and unsupported</li>
+        <li>Pupils with mental health needs unsure where to go for help</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top:2rem;">
+    <span class="callout-icon">💡</span>
+    <div><strong>Remember:</strong> Inspectors won't just look at what schools say they do — they will speak to pupils, parents, and staff to verify it. Your practice must match your paperwork.</div>
+  </div>
+</section>
+
+<!-- ======= SCENARIOS ======= -->
+<section id="scenarios" class="section">
+  <div class="section-header">
+    <h2>Spot the practice</h2>
+    <p>Read each scenario and decide whether it represents strong, developing, or weak inclusive practice. Then reveal the verdict.</p>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-icon" style="background:#e0f2fe;">🧑‍🏫</div>
+      <div>
+        <div class="scenario-title">Scenario 1: Classroom observation</div>
+        <div class="scenario-subtitle">Year 9 English lesson</div>
+      </div>
+    </div>
+    <div class="scenario-body">
+      In a Year 9 English lesson, the teacher distributes the same challenging extract to all pupils. She has pre-prepared annotated versions with vocabulary support and simplified sentence starters for three pupils with reading difficulties — these are on their desks without any fuss. During discussion, she uses a "hands-down" approach with a seating chart to ensure she reaches all pupils, including two who rarely contribute. The TA works with a small group on a different table, following a written plan from the teacher's lesson notes, focusing on comprehension rather than transcription.
+    </div>
+    <div class="scenario-btns">
+      <button class="btn btn-strong" onclick="revealScenario(this, 's1', 'strong')">Strong</button>
+      <button class="btn btn-developing" onclick="revealScenario(this, 's1', 'developing')">Developing</button>
+      <button class="btn btn-weak" onclick="revealScenario(this, 's1', 'weak')">Weak</button>
+    </div>
+    <div id="s1" class="scenario-verdict">
+      <strong>✅ This is strong practice.</strong><br><br>
+      This lesson demonstrates several hallmarks of strong inclusion: differentiated resources prepared in advance (not ad hoc), discreet support that avoids stigmatising pupils, structured TA deployment with a clear written brief, and deliberate strategies to ensure all pupils — including quieter or lower-confidence learners — participate meaningfully. An inspector would note the teacher's awareness of individual needs and her proactive approach to access.
+    </div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-icon" style="background:#fff3e0;">👨‍💼</div>
+      <div>
+        <div class="scenario-title">Scenario 2: Parent meeting</div>
+        <div class="scenario-subtitle">Annual SEND review</div>
+      </div>
+    </div>
+    <div class="scenario-body">
+      A parent arrives for their child's annual EHCP review. The SENCo is present but the class teacher is not — they were unavailable. The parent is told their child is "doing okay" and that "the TA has been very helpful." When the parent asks what specific targets have been set, the SENCo refers to the paperwork but struggles to explain what day-to-day provision looks like. The parent asks whether her child can join the school trip — she is told this will be "considered." The review takes 15 minutes.
+    </div>
+    <div class="scenario-btns">
+      <button class="btn btn-strong" onclick="revealScenario(this, 's2', 'strong')">Strong</button>
+      <button class="btn btn-developing" onclick="revealScenario(this, 's2', 'developing')">Developing</button>
+      <button class="btn btn-weak" onclick="revealScenario(this, 's2', 'weak')">Weak</button>
+    </div>
+    <div id="s2" class="scenario-verdict">
+      <strong>⚠️ This is weak practice with serious concerns.</strong><br><br>
+      Multiple red flags here. The class teacher's absence signals that inclusion is the SENCo's job alone — not embedded whole-school. The vague update ("doing okay") suggests the school lacks clear, measurable progress data for this child. The parent's question about targets exposes a gap between paperwork and lived provision. The response about the trip was non-committal where schools have a legal duty to include SEND pupils in all activities where reasonably possible. This meeting would concern an inspector significantly.
+    </div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-icon" style="background:#f0fdf4;">📊</div>
+      <div>
+        <div class="scenario-title">Scenario 3: Leadership review</div>
+        <div class="scenario-subtitle">Half-termly inclusion data meeting</div>
+      </div>
+    </div>
+    <div class="scenario-body">
+      The Assistant Headteacher leads a half-termly inclusion review. She presents data disaggregated by SEND, pupil premium, and EAL status across three areas: attendance, exclusions, and attainment. She notes that disadvantaged pupils in Year 10 are showing a widening attainment gap in maths and flags this for the maths lead. Two pupils who had persistent absence last half term are now back — the attendance officer shares the family support steps taken. The meeting results in three specific action points with named owners and review dates.
+    </div>
+    <div class="scenario-btns">
+      <button class="btn btn-strong" onclick="revealScenario(this, 's3', 'strong')">Strong</button>
+      <button class="btn btn-developing" onclick="revealScenario(this, 's3', 'developing')">Developing</button>
+      <button class="btn btn-weak" onclick="revealScenario(this, 's3', 'weak')">Weak</button>
+    </div>
+    <div id="s3" class="scenario-verdict">
+      <strong>✅ This is exemplary leadership practice.</strong><br><br>
+      This meeting would impress an inspector significantly. The school is using disaggregated data — not just headline figures — to identify where specific pupil groups are falling behind. There is accountability (named owners, review dates), responsiveness (attendance cases followed up with real action), and cross-departmental ownership (maths lead brought in). This is exactly the kind of evidence-based, proactive leadership that the new framework is looking for. An inspector would ask to see the minutes and follow-up actions.
+    </div>
+  </div>
+
+  <div class="scenario-card">
+    <div class="scenario-header">
+      <div class="scenario-icon" style="background:#fce7f3;">🎒</div>
+      <div>
+        <div class="scenario-title">Scenario 4: A pupil's day</div>
+        <div class="scenario-subtitle">Year 7 pupil with anxiety</div>
+      </div>
+    </div>
+    <div class="scenario-body">
+      Amara, a Year 7 pupil with diagnosed anxiety, arrives at school. She uses a discreet colour-coded card system to communicate her distress level to teachers without having to speak. In registration, her form tutor checks in briefly. During period 3 she becomes overwhelmed and uses her card — the teacher acknowledges it with a nod and gives her a short written task at her desk rather than asking her to present. At lunch, she goes to the quiet reading room, which is staffed by a trained learning mentor. Her parents receive a brief, positive end-of-day message about how she managed today.
+    </div>
+    <div class="scenario-btns">
+      <button class="btn btn-strong" onclick="revealScenario(this, 's4', 'strong')">Strong</button>
+      <button class="btn btn-developing" onclick="revealScenario(this, 's4', 'developing')">Developing</button>
+      <button class="btn btn-weak" onclick="revealScenario(this, 's4', 'weak')">Weak</button>
+    </div>
+    <div id="s4" class="scenario-verdict">
+      <strong>✅ This is strong practice — with elements of exemplary.</strong><br><br>
+      This example shows what it truly means for inclusion to be woven into daily school life. Amara's needs are known, communicated clearly to all relevant staff, and actively managed with dignity. The communication card system is proactive and agreed with the pupil herself — involving pupil voice. Responsive in-lesson adjustments avoid escalation. The safe lunchtime space and trained mentor show investment in infrastructure. The parent communication loop builds trust. An inspector speaking to Amara or her parents would hear a very positive story about belonging and support.
+    </div>
+  </div>
+</section>
+
+<!-- ======= QUIZ ======= -->
+<section id="quiz" class="section">
+  <div class="section-header">
+    <h2>Knowledge check</h2>
+    <p>Test your understanding of the new Ofsted inclusivity requirements. Select the best answer for each question.</p>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="quizProgressBar" style="width:0%"></div>
+    </div>
+    <span id="quizProgressText">0 / 7 answered</span>
+  </div>
+
+  <div id="quiz-questions">
+
+    <div class="quiz-question" data-q="1">
+      <div class="quiz-q-num">Question 1 of 7</div>
+      <div class="quiz-q-text">Under the new 2025 Ofsted framework, how is inclusion graded?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Inclusion is no longer graded at all under the new framework — it is assessed as part of leadership and management only.')">Inclusion is assessed only as part of leadership and management</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! Inclusion is now a standalone evaluation area with its own separate grade on the report card. This is one of the most significant changes in the 2025 framework.')">As a standalone evaluation area with its own separate grade</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'This was broadly the approach in previous frameworks. The new framework gives inclusion its own dedicated grade, separately from personal development.')">As part of the personal development and wellbeing judgement</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'The new framework replaced single-word overall grades. Inclusion now has its own dedicated grade on the report card.')">Inclusion contributes to the overall effectiveness grade</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="2">
+      <div class="quiz-q-num">Question 2 of 7</div>
+      <div class="quiz-q-text">An inspector is visiting a school and asks to see evidence of inclusion in practice. Which combination of evidence is MOST aligned with the new framework's expectations?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Policies are important, but inspectors are specifically looking for evidence of impact — what happens in practice, not just on paper.')">A comprehensive SEND policy and updated EHCPs</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Attainment data matters, but the new framework explicitly requires both quantitative data AND qualitative insight including lived pupil experience.')">Headline attainment data disaggregated by pupil group</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! The new framework specifically requires both quantitative data (attendance, attainment, exclusions by group) and qualitative evidence (pupil voice and lived experience). Neither alone is sufficient.')">Disaggregated data on attendance and attainment alongside pupil voice evidence</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'CPD records are useful supporting evidence, but they do not on their own demonstrate impact on pupil experience.')">Staff CPD records and training certificates for SEND</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="3">
+      <div class="quiz-q-num">Question 3 of 7</div>
+      <div class="quiz-q-text">The three principles that inspectors use to judge whether pupils are truly included are best described as which of the following?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'This is the old framework\'s language. The new framework uses "Achieve, Belong, Thrive" as the lens through which pupil inclusion is judged.')">Safe, supported, and successful</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! Under the new Ofsted framework, inspectors judge whether pupils Achieve, Belong, and Thrive — a framework that goes beyond academic outcomes to include belonging and flourishing.')">Achieve, Belong, and Thrive</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'These are broader values from equality legislation but are not the specific framing used in the new Ofsted inspection toolkit for inclusion.')">Equality, diversity, and inclusion</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'These are important but not the specific lens the new Ofsted framework uses when judging whether pupils are truly included.')">Identify, support, and review</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="4">
+      <div class="quiz-q-num">Question 4 of 7</div>
+      <div class="quiz-q-text">A SENCo is speaking to an inspector and says: "All our SEND pupils have a TA who supports them." How is an inspector most likely to respond to this?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'This would not be considered sufficient. The new framework looks at the quality and purposefulness of TA deployment, not just whether one is present.')">Accept this as strong evidence of inclusion</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'While the inspector would want to observe, the key concern here is about the quality and planning behind TA deployment, not just their physical presence.')">Note this and move on to observe a lesson</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! Inspectors will probe beyond deployment to understand the quality and purpose of TA support. They want to know whether TAs are following planned, targeted briefs with measurable objectives — not just "sitting next to" pupils.')">Ask follow-up questions about the nature and focus of the TA support and what progress pupils are making</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'The inspector would want more detail rather than flagging this immediately as inadequate, but they would certainly probe further.')">Flag this as inadequate provision immediately</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="5">
+      <div class="quiz-q-num">Question 5 of 7</div>
+      <div class="quiz-q-text">Which of the following best describes the new framework's expectation about inclusion and the curriculum?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'This is a common misconception. The new framework is clear that inclusion means access to a rich, ambitious curriculum — not a reduced one.')">SEND pupils should follow a modified, lower-demand curriculum to ensure they succeed</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! The framework is explicit that inclusion means all pupils — including those with SEND — should access an ambitious curriculum with appropriate support. Giving SEND pupils a watered-down version would concern inspectors.')">All pupils, including those with SEND, should access an ambitious curriculum with appropriate adaptations and support</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Separate curriculum pathways are not the expectation. Inspectors would be concerned if SEND pupils were routinely removed from mainstream lessons rather than supported within them.')">SEND pupils should follow a separate curriculum pathway delivered by the SENCo</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'The framework explicitly places curriculum accessibility as part of the inclusion judgement — the two are directly linked.')">Curriculum quality and inclusion are judged as completely separate areas</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="6">
+      <div class="quiz-q-num">Question 6 of 7</div>
+      <div class="quiz-q-text">What does the new framework say about attendance and inclusion?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Attendance matters for all pupils, but the new framework specifically highlights the risk of certain groups being over-represented in absence data.')">Attendance is a separate area with no connection to inclusion</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'This would be a compliance-only approach. The new framework expects schools to understand and address the reasons behind absence, not just apply sanctions uniformly.')">Schools should apply a consistent sanctions policy for all absence regardless of reason</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! Attendance and behaviour are now combined in one evaluation area, and inspectors specifically want to see that schools understand the reasons behind absence — especially for vulnerable groups like SEND and disadvantaged pupils — rather than relying on sanctions alone.')">Schools must show they understand the reasons behind absence and address barriers — particularly for SEND and disadvantaged pupils — not just use sanctions</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'While safeguarding links to attendance are important, the primary focus is on the inclusive management of attendance — understanding barriers and supporting pupils back into school.')">Attendance is only reviewed as part of safeguarding</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-question" data-q="7">
+      <div class="quiz-q-num">Question 7 of 7</div>
+      <div class="quiz-q-text">An inspector asks a Year 8 pupil: "Do you feel like you belong here?" The pupil, who has SEND, says: "Not really — I always feel different from everyone else." How should the school interpret this feedback?</div>
+      <div class="quiz-options">
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'A single pupil\'s view is never dismissed. Under the new framework, pupil voice — especially from vulnerable groups — carries significant evidential weight.')">Dismiss it as one pupil's personal view — individual opinions are not representative</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'Waiting for more data is not appropriate when a vulnerable pupil has expressed that they do not feel they belong. The new framework requires schools to act on pupil voice.')">Note it and review it at the next half-termly data meeting</button>
+        <button class="quiz-option" onclick="answerQuiz(this, false, 'A conversation with the pupil is part of the response, but the school also needs to look critically at its systems and culture — not just reassure the child.')">Have a pastoral chat with the pupil to reassure them</button>
+        <button class="quiz-option" onclick="answerQuiz(this, true, 'Correct! The new framework uses "Achieve, Belong, Thrive" as a key test. A SEND pupil saying they feel different and do not belong is a serious signal that the school must investigate — at the level of culture, staff practice, peer relationships, and support systems — not just address individually.')">Treat it as a serious signal, investigate the culture and systems around SEND belonging, and take action to address the root causes</button>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+  </div>
+
+  <div class="score-banner" id="scoreBanner">
+    <span class="score-num" id="scoreNum">0/7</span>
+    <p id="scoreMsg">Complete the quiz above to see your result.</p>
+  </div>
+</section>
+
+<!-- ======= CHECKLIST ======= -->
+<section id="checklist" class="section">
+  <div class="section-header">
+    <h2>Readiness checklist</h2>
+    <p>Use this checklist to identify what your school has in place and what still needs attention. Tick each item as you confirm it.</p>
+  </div>
+
+  <div class="card">
+    <p class="checklist-category">Identification and SEND systems</p>
+    <ul class="checklist" id="checklistEl">
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">A clear process exists for early identification of SEND — not just when pupils are failing</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">All class teachers know which pupils in their classes have SEND and what adaptations are needed</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">EHCPs and SEND plans are regularly reviewed and shared with relevant staff</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">TAs are deployed with clear, written briefs based on individual pupil needs</span>
+      </li>
+
+      <p class="checklist-category">Disadvantaged pupils</p>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">A pupil premium strategy is in place with specific, measurable outcomes</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">The strategy is reviewed regularly and adapted based on evidence of impact</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Disadvantaged pupils have equal access to enrichment, clubs, and trips (costs are addressed)</span>
+      </li>
+
+      <p class="checklist-category">Attendance</p>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Attendance data is disaggregated by SEND, disadvantage, and other vulnerable groups</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Barriers to attendance for vulnerable pupils are identified and addressed — not just sanctioned</span>
+      </li>
+
+      <p class="checklist-category">Culture and pupil voice</p>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Pupil voice is actively gathered from all groups — including those hardest to reach</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Evidence shows all pupil groups feel they Achieve, Belong, and Thrive</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">High expectations are maintained consistently for SEND, disadvantaged, and EAL pupils in all lessons</span>
+      </li>
+
+      <p class="checklist-category">Leadership and CPD</p>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Leaders regularly review disaggregated data across inclusion groups and act on findings</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">All staff (not just the SENCo) have received CPD on inclusive classroom strategies</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">Parents of SEND pupils feel informed, involved, and heard in their child's support</span>
+      </li>
+      <li>
+        <div class="check-box" onclick="toggleCheck(this)"></div>
+        <span class="check-text">The school's inclusion vision is clearly articulated and understood by all staff</span>
+      </li>
+    </ul>
+    <p class="checklist-progress-text" id="checklistProgress">0 of 16 items completed</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠</span>
+    <div>Items left unchecked should be treated as priority actions. Consider assigning named owners and target dates to each gap identified.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Based on the Ofsted Education Inspection Framework (2025), effective from November 2025. For the most current guidance, always refer to the Ofsted inspection toolkit and operating guides for your provision type.
+</footer>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.tab-btn');
+  const labels = ['overview','requirements','examples','scenarios','quiz','checklist'];
+  btns[labels.indexOf(id)].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleAccordion(id) {
+  const item = document.getElementById(id);
+  const body = item.querySelector('.accordion-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.accordion-body').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    body.style.maxHeight = body.scrollHeight + 'px';
+  }
+}
+
+function toggleGradeInfo(row, text) {
+  const box = document.getElementById('grade-info');
+  const allRows = document.querySelectorAll('.grade-row');
+  const isActive = row.classList.contains('active-grade');
+  allRows.forEach(r => r.classList.remove('active-grade'));
+  if (isActive) {
+    box.style.display = 'none';
+  } else {
+    row.classList.add('active-grade');
+    box.style.display = 'block';
+    box.textContent = text;
+  }
+}
+
+let quizAnswered = {};
+function answerQuiz(btn, correct, feedback) {
+  const question = btn.closest('.quiz-question');
+  const qNum = question.dataset.q;
+  if (quizAnswered[qNum]) return;
+  quizAnswered[qNum] = true;
+  const allOpts = question.querySelectorAll('.quiz-option');
+  allOpts.forEach(b => b.classList.add('disabled'));
+  btn.classList.add(correct ? 'correct' : 'incorrect');
+  const fb = question.querySelector('.quiz-feedback');
+  fb.classList.add('show', correct ? 'correct' : 'incorrect');
+  fb.innerHTML = (correct ? '<strong>Correct!</strong> ' : '<strong>Incorrect.</strong> ') + feedback;
+  const answered = Object.keys(quizAnswered).length;
+  document.getElementById('quizProgressBar').style.width = (answered / 7 * 100) + '%';
+  document.getElementById('quizProgressText').textContent = answered + ' / 7 answered';
+  if (answered === 7) {
+    const correct_count = Object.values(quizAnswered).filter(v => {
+      return true;
+    }).length;
+    let total = 0;
+    document.querySelectorAll('.quiz-question').forEach(q => {
+      if (q.querySelector('.quiz-option.correct')) total++;
+    });
+    const banner = document.getElementById('scoreBanner');
+    banner.classList.add('show');
+    document.getElementById('scoreNum').textContent = total + '/7';
+    const msgs = [
+      'Keep revisiting the material — try the examples and scenarios tabs.',
+      'Good start — review the areas you found tricky.',
+      'Good work! A couple of areas to revisit.',
+      'Well done — strong understanding of the framework.',
+      'Excellent! You have a clear grasp of what Ofsted expects.'
+    ];
+    const idx = total <= 2 ? 0 : total <= 3 ? 1 : total <= 4 ? 2 : total <= 5 ? 3 : 4;
+    document.getElementById('scoreMsg').textContent = msgs[idx];
+  }
+}
+
+function revealScenario(btn, id, type) {
+  const verdict = document.getElementById(id);
+  verdict.className = 'scenario-verdict show ' + type;
+  btn.closest('.scenario-btns').querySelectorAll('.btn').forEach(b => b.style.opacity = '0.4');
+  btn.style.opacity = '1';
+  btn.style.fontWeight = '700';
+}
+
+function toggleCheck(box) {
+  box.classList.toggle('checked');
+  const text = box.nextElementSibling;
+  text.classList.toggle('checked-text');
+  const total = document.querySelectorAll('.check-box').length;
+  const done = document.querySelectorAll('.check-box.checked').length;
+  document.getElementById('checklistProgress').textContent = done + ' of ' + total + ' items completed';
+}
+</script>
+</body>
+</html>
